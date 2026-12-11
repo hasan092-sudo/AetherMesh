@@ -1,4 +1,4 @@
-# AetherMesh 10.7.0
+# AetherMesh 10.8.0
 
 **Engineered by Shahriar Hasan**
 
@@ -11,79 +11,62 @@ automatic online-to-offline bridge connect distant and offline users into the
 same mesh. No account, no phone number, and no central server holding your
 messages: conversations live only on the participants' own devices.
 
-This document is the full English README and the 10.7.0 release notes. It
+This document is the full English README and the 10.8.0 release notes. It
 lists every feature, what you can do with the app, how to use each feature
 step by step, what is new in this update, and the honest limits.
 
 ---
 
-## What's new in 10.7.0
+## What's new in 10.8.0
 
-### Styles are now fully separate (the main fix)
-Shahriar reported that the visual styles still were not separate: effects
-from one style leaked into another. The root causes were found and fixed:
+### Add by onion address (new)
+You can now message a person using only their .onion address:
 
-- Shared internal flags (`glass` meant Origin + Liquid Glass, `glossy` meant
-  glass + Only 3D, `threeD` meant Only 3D + Mixed) made surfaces and motion
-  blend styles. Every flag is now true for exactly one style.
-- Glass styles (Origin, Liquid Glass) had a 3D bevel underlay inside their
-  surfaces. Their bevel is now zero; bevel exists only in Only 3D (full) and
-  3D+Flat Mixed (half).
-- Only 3D and Mixed had a glass gloss sheen. Gloss now exists only in Origin
-  and Liquid Glass.
-- One generic spring animation ran everywhere. Every press, sheet, bubble,
-  boot and navigation animation now uses only the selected style's own
-  motion: Origin jelly, Liquid Glass refraction scale, Only 3D lift,
-  Mixed half-lift, Samsung Flat instant (no animation at all, including
-  button release, bottom-nav, boot logo, radar sweep and logo pulse).
-- The bottom-nav liquid stretch/squash ran in every style. It now runs only
-  in Origin Glass/Water; other styles follow the finger rigidly.
-- Dialog background blur ran in every style. Blur now exists only in Origin
-  (22dp) and Liquid Glass (36dp); Samsung Flat, Only 3D and Mixed get none.
-- A style-named wallpaper (for example "Liquid Glass") could show inside a
-  different selected style. Style wallpapers now belong only to their own
-  style; a mismatched saved choice falls back to the selected style's art.
-  Plain colour wallpapers are not a style and remain allowed.
-- PTT disc, avatar ring, rotary dial gradient and voice waveform
-  gradient/glow are now drawn per selected style only.
-- A single exclusive style specification in code (`styleSpec107`) drives
-  every surface and animation gate, and automated tests prove exclusivity
-  for all five styles (waves only Origin, frost/refraction only Liquid
-  Glass, bevel only 3D/Mixed, gloss/blur only glass styles, Samsung Flat
-  instant everywhere, no bubble effect in any style).
+1. On their phone: **Settings -> Tor**. Wait until it clearly shows
+   **Connected - 100%**. Then **Copy address** (or **My onion QR**).
+   Copy/Share/QR stay disabled until Connected 100%, because before
+   that the address is not live and nobody can reach it.
+2. On your phone: **Private -> Add by onion address** (also on the
+   Tor page: "Add by onion address - paste theirs here").
+3. Paste the address (or **Scan QR**), optionally write their name,
+   tap **Save & open chat**. The address checksum is verified;
+   a wrong/tampered address is refused and not saved.
+4. Send messages in that chat as usual. They travel through Tor
+   directly to the other phone's onion service (port 9735), never
+   through mesh/Nostr relays. States are honest: **Queued via Tor**
+   (Tor not connected yet or peer unreachable - auto-retry),
+   **Sent via Tor** (written to the Tor stream, waiting for their
+   app to confirm), and delivered only when their app's
+   acknowledgement returns. Both phones need internet and Tor
+   Connected 100% for live delivery.
 
-The five styles, each fully separate everywhere (navigation, cards,
-buttons, chat bubbles, dialogs, composer, PTT, boot, transitions, effect
-layer):
+Your own onion address is unique to your phone/install: it is
+created on the phone from its own key; two phones getting the same
+address is practically impossible (the address carries a checksum
+that is verified before any address is accepted).
 
-1. **Origin Glass/Water** — translucent glass, flowing water waves only,
-   jelly press, liquid bottom-nav stretch.
-2. **Liquid Glass** — refraction frost orbs and inner-glow edges only,
-   no waves, no bevel.
-3. **Only 3D** — full bevel depth, lift and elevation only, no gloss,
-   no waves, no frost.
-4. **Samsung Flat** — flat solid surfaces, hairline outlines, instant
-   motion, no decorative effect at all.
-5. **3D+Flat Mixed** — half bevel on flat surfaces only, no gloss,
-   no waves, no frost.
+### Tor connection fix
+On some phones Tor showed "could not connect / process stopped"
+while an address was already visible. Fixed: private (owner-only)
+permissions on Tor data/onion directories, onion keys/state now
+persist (no AvoidDiskWrites), single-flight daemon start (no
+duplicate daemons fighting for ports on toggle/retry), the real
+daemon error reason is captured and shown on the Tor page,
+automatic retry with backoff (5s, 15s, 30s, 60s), and a
+**Retry Tor** button. The page headline clearly shows
+**Connected - 100%** when Tor is really connected; until then the
+address is marked "not live yet" and cannot be copied/shared.
 
-### No-fake re-audit
-The whole app was re-audited for fake, demo or simulated state. Sent
-messages say "Queued" until a real receipt arrives; presence comes only
-from real last-seen; the voice waveform is drawn from the real audio bytes;
-counters count only packets actually sent; the background notification is
-tied to a real heartbeat with real counters and disappears when the service
-dies. Nothing in the app pretends to work when it does not.
+### Settings sheet fix
+The Settings sheet **Close** button could be cut off at the bottom
+edge / nav bar. Sheets now add bottom padding for the nav/gesture
+bar inset, so Close is always fully visible.
 
-### Kept from 10.6.0
-Settings reachable from every screen with a real back stack, dedicated Tor
-page with live bootstrap percentage and onion address, private-group invite
-link (share sheet, copy, QR, deep link), real background service that
-survives Recents swipe, Decoy mode, strong R8 obfuscation, all settings ON
-by default, unlimited relay in private and public, name entered once,
-automatic #ID, invite-only private groups.
-
----
+### Everything from 10.7.0 kept
+Five fully separate styles, no fake/demo state, strong R8
+obfuscation, Decoy kept, all feature settings default ON,
+unlimited relay (private + public), name once, automatic #ID,
+invite-only private groups, real background notification.
 
 ## What you can do with AetherMesh
 
@@ -184,14 +167,21 @@ automatic #ID, invite-only private groups.
    online messages through that bridge.
 
 ### Tor and Tor identity
-1. Open **Settings → Tor** (gear icon works from every screen, including
-   inside a chat).
-2. The Tor switch and onion-identity switch are clear ON/OFF switches.
-   Watch the live bootstrap percentage climb to **connected (100%)**.
-3. Your secret onion address appears on that page when ready, with Copy and
-   Share buttons. Give it to people who should reach you privately.
-4. If Tor is ON but not connected, online traffic is refused rather than
-   leaking directly (fail-closed). Stealth/Decoy silence Tor completely.
+1. Open **Settings -> Tor** (gear icon works from every screen).
+2. Keep internet on and watch the percentage. You are connected
+   only when the headline shows **Connected - 100%** with a full
+   progress bar. "Connecting - N%" means not connected yet; online
+   traffic waits (fail-closed, never leaks direct).
+3. If it shows "Tor could not connect", the real reason is printed
+   on the page, auto-retry runs with backoff, and **Retry Tor**
+   tries again immediately.
+4. Your onion address appears on that page. It is shareable
+   (Copy / Share / My onion QR) only at Connected 100%; before
+   that it is marked "not live yet".
+5. To message someone by onion address: **Private -> Add by
+   onion address**, paste/scan their address, Save & open chat.
+   See "Add by onion address" in What's new above.
+6. Stealth/Decoy silence Tor completely.
 
 ### Offline map and live location
 1. Inside a chat, tap **+ → Map**.
@@ -298,6 +288,6 @@ automatic #ID, invite-only private groups.
 
 ## Version
 
-AetherMesh **10.7.0** (versionCode 109), Android 8.0+ (minSdk 26,
+AetherMesh **10.8.0** (versionCode 110), Android 8.0+ (minSdk 26,
 targetSdk 34), whole direct-install APK, full size, no internal cuts.
 Engineered by Shahriar Hasan.
