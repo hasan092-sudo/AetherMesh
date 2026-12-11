@@ -1,4 +1,4 @@
-# AetherMesh 10.11.0
+# AetherMesh 10.12.0
 
 **Engineered by Shahriar Hasan**
 
@@ -11,120 +11,79 @@ automatic online-to-offline bridge connect distant and offline users into the
 same mesh. No account, no phone number, and no central server holding your
 messages: conversations live only on the participants' own devices.
 
-This document is the full English README and the 10.11.0 release notes. It
+This document is the full English README and the 10.12.0 release notes. It
 lists every feature, what you can do with the app, how to use each feature
 step by step, what is new in this update, and the honest limits.
 
 ---
 
-## What's new in 10.11.0
+## What's new in 10.12.0
 
-Phone report: tapping the bottom **Settings** opened a completely
-blank page, and tapping either sub-option inside **Voice**
-(**Audio out** / **Routes**) kicked him out of the app. Root
-causes found and fixed:
+Phone report: selecting **Samsung Flat** froze the whole app —
+touch stopped, even Back did not work, and the screen recorded
+black. Fixed, plus three new systems:
 
-- **Blank Settings:** the settings panel itself was created
-  hidden (`View.GONE`) and never shown again; only its scroll
-  wrapper was made visible, so Settings rendered an empty page.
-  The panel now stays visible, full-width, scrolls, and every
-  row/switch is tappable. Settings is reachable from the bottom
-  tab, the header gear, the chat gear and the menu, and Back
-  returns to the exact place left.
-- **Voice sub-option crash:** the top popup helper called
-  *itself* instead of creating a real popup — infinite
-  recursion (stack overflow) on every popup in the app,
-  including choosing Audio out, Hands-free lock and Replay
-  last voice. It now creates a real top-anchored popup.
-  Both Voice sub-options, PTT press/hold/release and mic
-  permission are guarded: no tap can crash the app, even
-  without mic permission or peers.
-- **Every tap guarded:** a full audit of all tabs, options,
-  sub-options, dialogs and buttons; any failing tap now shows
-  an honest message instead of closing the app. No screen
-  shows blank.
-- **Bottom bar drag only in Origin Glass/Water:** the
-  draggable/swipeable bottom indicator exists only when
-  Origin Glass/Water is selected. In Liquid Glass, Only 3D,
-  Samsung Flat and 3D+Flat Mixed the bottom bar is plain tap
-  only, with that style's own indicator.
-- **Each style transforms the whole app:** whichever style is
-  selected, only that one works everywhere — header, bottom
-  bar, cards, rows, chat bubbles, composer, dialogs, buttons,
-  inputs, chips, PTT and Settings. Glass styles are
-  translucent with frost/refraction edge and inner glow;
-  Only 3D is raised bevel/depth everywhere; Samsung Flat is
-  truly flat everywhere; 3D+Flat Mixed is mixed everywhere.
-  Switching style instantly and completely replaces the
-  previous style with no remnants.
+- **Samsung Flat freeze / black screen fixed.** Contributors
+  fixed together: (1) screenshot protection was ON by default,
+  so Android `FLAG_SECURE` blacked the whole main window in
+  screen recordings and demos (dialog sheets are separate
+  windows, so only they showed over black) — it is now OFF by
+  default, ON only while PIN-locked or if you turn it on
+  yourself in Settings; (2) dialog/root window-insets
+  listeners set padding unconditionally with unconsumed
+  insets, a padding→layout→insets loop that can block the
+  main thread — padding now changes only when the inset
+  actually changes and insets are consumed; (3) a style
+  switch rebuilt the whole UI synchronously inside the sheet
+  tap, before the sheet window was gone — rebuild now runs
+  on the next frame, is re-entrancy-guarded, and any failure
+  falls back to a visible UI instead of a frozen/black app;
+  (4) wallpaper/scrim/effect/boot layers can never consume
+  touches, and the boot overlay is removed fast with a
+  failsafe so the main UI always appears. Touch, in-app
+  back and Android Back work in every style.
+- **Friend QR save.** My QR now carries name, #-ID, node ID,
+  public key and onion address (if any) with a checksum —
+  never any private key. Another person taps **Private →
+  Scan friend QR**, scans it, and sees the friend's info
+  with fingerprint and a **Save friend** button. Saving is
+  permanent (never auto-deleted) and opens the chat.
+  Tampered/fake QR is refused; scanning an already-saved
+  friend shows "already saved" with Open chat.
+- **Online file/video/voice with NO size limit.** Sending a
+  file, video or voice clip in a private chat has no
+  artificial cap online — even **19 GB in one go** is
+  allowed. It streams in 32 KB end-to-end-encrypted chunks
+  (never the whole file in memory, no central server stores
+  it), with progress %, speed, pause/resume and cancel.
+  Resume state is kept, so after a disconnect or app
+  restart, sending the same file to the same friend
+  continues where it stopped. The receiver sees the size in
+  **Private → Transfers** and taps Accept/Reject; if the
+  phone lacks free space it refuses honestly with the
+  numbers. Every chunk and the whole file are hash-checked;
+  "received" is shown only after the whole-file hash
+  verifies. Honest limits: speed depends on both nets;
+  the Tor path is slower; a fully offline friend receives
+  it when a path (online/bridge/mesh) next exists.
+- **Online audio + video calls.** In a private chat, tap
+  📞 for audio or 🎥 for video. States are honest:
+  calling → ringing (only when the friend's phone rings)
+  → connected (only when they accept); declined, busy,
+  missed and not-reachable are shown as they are — never a
+  fake "connected". Incoming calls show Accept/Reject;
+  missed calls leave an entry in the chat. In call: mute,
+  speaker/earpiece, video on/off, switch camera, duration,
+  end call. Signaling and media ride the same
+  end-to-end-encrypted private path (online relay / Tor
+  onion / LAN / mesh); relays carry ciphertext only.
+  Mic/camera permission is asked gracefully. If the friend
+  is offline or has no net, you get an honest
+  "not reachable" and can send a voice message instead.
+  Video is real camera frames at an honest low frame rate
+  suited to mesh/relay paths.
 
-## What's new in 10.9.0
-
-### Tor "Reading config failed" fix
-On the phone, Tor once reached 30% and then failed with
-"Reading config failed--see warnings above". Root causes fixed:
-
-- Retry/stop used to kill the old Tor daemon without waiting for
-  it to die, so the new daemon raced the old one for the data
-  directory lock and ports and config reading failed. Every start
-  now waits for the old process to actually exit, and stale retry
-  loops are cancelled by a generation counter.
-- The config is now validated with `tor --verify-config` BEFORE
-  launch. If validation fails, the app self-heals in order
-  (fix owner-only permissions -> drop GeoIP -> quarantine the
-  corrupt/locked data directory while keeping your onion keys)
-  and re-verifies. The full Tor warning lines are captured and
-  shown on the Tor page, so the real reason is visible.
-- GeoIP files are extracted atomically and validated; the GeoIP
-  config lines are only written when the files are valid, so a
-  partial/corrupt GeoIP file can never fail config reading.
-- If bootstrap gets stuck (for example at 30% with no progress
-  for 2 minutes), Tor restarts once with a fresh network cache
-  (cached descriptors/state cleared, onion identity kept).
-
-Honest limit: Tor bootstrap still depends on your network
-reaching the Tor network; if the network blocks Tor, the Tor
-page now shows the real warning instead of a silent failure.
-
-### Copy / Share address always work
-Copy address and Share address were disabled until Tor showed
-Connected 100%, so tapping them did nothing - no popup, no share
-sheet. Now:
-
-1. **Copy address** always copies a valid address and always
-   shows a "Copied" popup. If Tor is not connected yet, the popup
-   also says "not live yet - wait for Connected 100%".
-2. **Share address** always opens the share sheet (below), with
-   the same honest not-live note in the shared text when needed.
-
-### Native AetherMesh share sheet
-Sharing (onion address AND group invite link) now opens an
-AetherMesh share sheet first, like the Facebook share row:
-
-1. **Send to AetherMesh people** - your added contacts (and onion
-   contacts) as a people row. Tap a person and the address/invite
-   is sent as a real message into that private chat.
-2. **Send to AetherMesh groups** - your groups as their own
-   horizontal row of round avatar + name cells. Tap a group and
-   it is sent into that group chat. (A group's own invite is
-   never sent into itself.)
-3. **Other apps** - its own horizontal row of separate round
-   icons, each with its label underneath: Your story, Messenger,
-   WhatsApp, WhatsApp Status and More. Messenger opens Messenger,
-   WhatsApp and WhatsApp Status open WhatsApp, and Your story
-   and More open the normal Android share sheet with all your
-   apps. If a tapped app is not installed, the Android share
-   sheet opens instead, so a tap never dead-ends.
-
-Sent state is honest: "Sent to <name> - Queued (delivered only
-on their receipt)".
-
-### Everything from 10.8.0 kept
-Add by onion address, five fully separate styles, no fake/demo
-state, strong R8 obfuscation, Decoy kept, all feature settings
-default ON, unlimited relay (private + public), name once,
-automatic #ID, invite-only private groups, real background
-notification.
+---
 
 ## What you can do with AetherMesh
 
@@ -317,6 +276,31 @@ notification.
   compiled or phone-tested yet.
 
 ---
+
+
+### Save a friend by QR (10.12.0)
+1. Friend opens **Private → My QR** (or profile My QR).
+2. You tap **Private → Scan friend QR** and point the camera.
+3. Their name, #-ID, onion (if any) and key fingerprint appear
+   with a **Save friend** button. Tap it — saved permanently,
+   chat opens. Fake/tampered QR is refused.
+
+### Send a huge file/video/voice online (10.12.0)
+1. Open the private chat, tap ＋ → File, pick anything —
+   no size limit online, even 19 GB.
+2. Progress %, speed, Pause/Resume and Cancel are shown;
+   Hide keeps it sending. Interrupted? Send the same file to
+   the same friend again to resume.
+3. Friend opens **Private → Transfers**, sees the size, taps
+   **Accept**. Received ✓ appears only after hash verification.
+
+### Audio / video call online (10.12.0)
+1. Open the private chat, tap 📞 (audio) or 🎥 (video).
+2. Calling → ringing → connected only when they accept.
+   No net/offline shows "not reachable" honestly.
+3. In call: Mute, Speaker, Video on/off, Switch camera,
+   End call. Incoming: Accept/Reject; missed calls are
+   recorded in the chat.
 
 ## Honest limits
 
