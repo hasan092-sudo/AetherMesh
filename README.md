@@ -1,4 +1,4 @@
-# AetherMesh 10.12.0
+# AetherMesh 10.13.0
 
 **Engineered by Shahriar Hasan**
 
@@ -11,79 +11,47 @@ automatic online-to-offline bridge connect distant and offline users into the
 same mesh. No account, no phone number, and no central server holding your
 messages: conversations live only on the participants' own devices.
 
-This document is the full English README and the 10.12.0 release notes. It
+This document is the full English README and the 10.13.0 release notes. It
 lists every feature, what you can do with the app, how to use each feature
 step by step, what is new in this update, and the honest limits.
 
 ---
 
-## What's new in 10.12.0
+## What's new in 10.13.0
 
-Phone report: selecting **Samsung Flat** froze the whole app —
-touch stopped, even Back did not work, and the screen recorded
-black. Fixed, plus three new systems:
+Phone report (2026-12-11 night, Samsung Flat): **the bottom menu did
+not work** — tapping Local / Private / Group / Voice / Settings did
+not switch tabs. Fixed at the root, plus two things visible in the
+same video:
 
-- **Samsung Flat freeze / black screen fixed.** Contributors
-  fixed together: (1) screenshot protection was ON by default,
-  so Android `FLAG_SECURE` blacked the whole main window in
-  screen recordings and demos (dialog sheets are separate
-  windows, so only they showed over black) — it is now OFF by
-  default, ON only while PIN-locked or if you turn it on
-  yourself in Settings; (2) dialog/root window-insets
-  listeners set padding unconditionally with unconsumed
-  insets, a padding→layout→insets loop that can block the
-  main thread — padding now changes only when the inset
-  actually changes and insets are consumed; (3) a style
-  switch rebuilt the whole UI synchronously inside the sheet
-  tap, before the sheet window was gone — rebuild now runs
-  on the next frame, is re-entrancy-guarded, and any failure
-  falls back to a visible UI instead of a frozen/black app;
-  (4) wallpaper/scrim/effect/boot layers can never consume
-  touches, and the boot overlay is removed fast with a
-  failsafe so the main UI always appears. Touch, in-app
-  back and Android Back work in every style.
-- **Friend QR save.** My QR now carries name, #-ID, node ID,
-  public key and onion address (if any) with a checksum —
-  never any private key. Another person taps **Private →
-  Scan friend QR**, scans it, and sees the friend's info
-  with fingerprint and a **Save friend** button. Saving is
-  permanent (never auto-deleted) and opens the chat.
-  Tampered/fake QR is refused; scanning an already-saved
-  friend shows "already saved" with Open chat.
-- **Online file/video/voice with NO size limit.** Sending a
-  file, video or voice clip in a private chat has no
-  artificial cap online — even **19 GB in one go** is
-  allowed. It streams in 32 KB end-to-end-encrypted chunks
-  (never the whole file in memory, no central server stores
-  it), with progress %, speed, pause/resume and cancel.
-  Resume state is kept, so after a disconnect or app
-  restart, sending the same file to the same friend
-  continues where it stopped. The receiver sees the size in
-  **Private → Transfers** and taps Accept/Reject; if the
-  phone lacks free space it refuses honestly with the
-  numbers. Every chunk and the whole file are hash-checked;
-  "received" is shown only after the whole-file hash
-  verifies. Honest limits: speed depends on both nets;
-  the Tor path is slower; a fully offline friend receives
-  it when a path (online/bridge/mesh) next exists.
-- **Online audio + video calls.** In a private chat, tap
-  📞 for audio or 🎥 for video. States are honest:
-  calling → ringing (only when the friend's phone rings)
-  → connected (only when they accept); declined, busy,
-  missed and not-reachable are shown as they are — never a
-  fake "connected". Incoming calls show Accept/Reject;
-  missed calls leave an entry in the chat. In call: mute,
-  speaker/earpiece, video on/off, switch camera, duration,
-  end call. Signaling and media ride the same
-  end-to-end-encrypted private path (online relay / Tor
-  onion / LAN / mesh); relays carry ciphertext only.
-  Mic/camera permission is asked gracefully. If the friend
-  is offline or has no net, you get an honest
-  "not reachable" and can send a voice message instead.
-  Video is real camera frames at an honest low frame rate
-  suited to mesh/relay paths.
+- **Bottom menu tap fixed in every style.** Root cause: the bottom
+  navigation touch handler returned `false` on finger-down
+  (`ACTION_DOWN`) in every style except Origin Glass/Water, so
+  Android never delivered the finger-up event where the tab switch
+  lived. Origin only worked because its drag branch consumed the
+  down event. Now finger-down is consumed in all five styles, a tap
+  switches tabs everywhere, the labels and indicator can never eat
+  the tap, and the bar stays on top after style switches, sheet
+  closes, chat closes and keyboard open/close. Dragging/swiping the
+  indicator remains **Origin Glass/Water only**, exactly as ordered;
+  in Liquid Glass, Only 3D, Samsung Flat and 3D+Flat Mixed the bar is
+  plain tap.
+- **About/version text is always current.** About showed an old
+  hardcoded "10.10.0". Every version text (About, Version & family,
+  update check, desktop title, network user-agents) now reads the
+  actual current version dynamically; no hardcoded old version
+  remains in user-facing text.
+- **Ghost overlap fixed.** Page, tab, sheet and scroll transitions
+  now paint an opaque background and force-repaint the whole view
+  tree, so the previous page (Settings/menu/contacts/Private) can no
+  longer show through doubled over the new one.
 
----
+Everything from 10.12.0 is preserved: Samsung Flat freeze/black
+screen fix, friend QR save, unlimited online large-file/video/voice
+transfer, online audio/video calls, real Tor with onion identity and
+add-by-onion-address, five fully separate whole-app styles (bottom
+drag only in Origin), native share rows, copy popup, honest
+queued/sent/delivered states, Decoy, and R8 obfuscation.
 
 ## What you can do with AetherMesh
 
@@ -330,6 +298,6 @@ black. Fixed, plus three new systems:
 
 ## Version
 
-AetherMesh **10.9.0** (versionCode 111), Android 8.0+ (minSdk 26,
+AetherMesh **10.13.0** (versionCode 115), Android 8.0+ (minSdk 26,
 targetSdk 34), whole direct-install APK, full size, no internal cuts.
 Engineered by Shahriar Hasan.
