@@ -1,4 +1,4 @@
-# AetherMesh 10.8.0
+# AetherMesh 10.9.0
 
 **Engineered by Shahriar Hasan**
 
@@ -11,62 +11,79 @@ automatic online-to-offline bridge connect distant and offline users into the
 same mesh. No account, no phone number, and no central server holding your
 messages: conversations live only on the participants' own devices.
 
-This document is the full English README and the 10.8.0 release notes. It
+This document is the full English README and the 10.9.0 release notes. It
 lists every feature, what you can do with the app, how to use each feature
 step by step, what is new in this update, and the honest limits.
 
 ---
 
-## What's new in 10.8.0
+## What's new in 10.9.0
 
-### Add by onion address (new)
-You can now message a person using only their .onion address:
+### Tor "Reading config failed" fix
+On the phone, Tor once reached 30% and then failed with
+"Reading config failed--see warnings above". Root causes fixed:
 
-1. On their phone: **Settings -> Tor**. Wait until it clearly shows
-   **Connected - 100%**. Then **Copy address** (or **My onion QR**).
-   Copy/Share/QR stay disabled until Connected 100%, because before
-   that the address is not live and nobody can reach it.
-2. On your phone: **Private -> Add by onion address** (also on the
-   Tor page: "Add by onion address - paste theirs here").
-3. Paste the address (or **Scan QR**), optionally write their name,
-   tap **Save & open chat**. The address checksum is verified;
-   a wrong/tampered address is refused and not saved.
-4. Send messages in that chat as usual. They travel through Tor
-   directly to the other phone's onion service (port 9735), never
-   through mesh/Nostr relays. States are honest: **Queued via Tor**
-   (Tor not connected yet or peer unreachable - auto-retry),
-   **Sent via Tor** (written to the Tor stream, waiting for their
-   app to confirm), and delivered only when their app's
-   acknowledgement returns. Both phones need internet and Tor
-   Connected 100% for live delivery.
+- Retry/stop used to kill the old Tor daemon without waiting for
+  it to die, so the new daemon raced the old one for the data
+  directory lock and ports and config reading failed. Every start
+  now waits for the old process to actually exit, and stale retry
+  loops are cancelled by a generation counter.
+- The config is now validated with `tor --verify-config` BEFORE
+  launch. If validation fails, the app self-heals in order
+  (fix owner-only permissions -> drop GeoIP -> quarantine the
+  corrupt/locked data directory while keeping your onion keys)
+  and re-verifies. The full Tor warning lines are captured and
+  shown on the Tor page, so the real reason is visible.
+- GeoIP files are extracted atomically and validated; the GeoIP
+  config lines are only written when the files are valid, so a
+  partial/corrupt GeoIP file can never fail config reading.
+- If bootstrap gets stuck (for example at 30% with no progress
+  for 2 minutes), Tor restarts once with a fresh network cache
+  (cached descriptors/state cleared, onion identity kept).
 
-Your own onion address is unique to your phone/install: it is
-created on the phone from its own key; two phones getting the same
-address is practically impossible (the address carries a checksum
-that is verified before any address is accepted).
+Honest limit: Tor bootstrap still depends on your network
+reaching the Tor network; if the network blocks Tor, the Tor
+page now shows the real warning instead of a silent failure.
 
-### Tor connection fix
-On some phones Tor showed "could not connect / process stopped"
-while an address was already visible. Fixed: private (owner-only)
-permissions on Tor data/onion directories, onion keys/state now
-persist (no AvoidDiskWrites), single-flight daemon start (no
-duplicate daemons fighting for ports on toggle/retry), the real
-daemon error reason is captured and shown on the Tor page,
-automatic retry with backoff (5s, 15s, 30s, 60s), and a
-**Retry Tor** button. The page headline clearly shows
-**Connected - 100%** when Tor is really connected; until then the
-address is marked "not live yet" and cannot be copied/shared.
+### Copy / Share address always work
+Copy address and Share address were disabled until Tor showed
+Connected 100%, so tapping them did nothing - no popup, no share
+sheet. Now:
 
-### Settings sheet fix
-The Settings sheet **Close** button could be cut off at the bottom
-edge / nav bar. Sheets now add bottom padding for the nav/gesture
-bar inset, so Close is always fully visible.
+1. **Copy address** always copies a valid address and always
+   shows a "Copied" popup. If Tor is not connected yet, the popup
+   also says "not live yet - wait for Connected 100%".
+2. **Share address** always opens the share sheet (below), with
+   the same honest not-live note in the shared text when needed.
 
-### Everything from 10.7.0 kept
-Five fully separate styles, no fake/demo state, strong R8
-obfuscation, Decoy kept, all feature settings default ON,
-unlimited relay (private + public), name once, automatic #ID,
-invite-only private groups, real background notification.
+### Native AetherMesh share sheet
+Sharing (onion address AND group invite link) now opens an
+AetherMesh share sheet first, like the Facebook share row:
+
+1. **Send to AetherMesh people** - your added contacts (and onion
+   contacts) as a people row. Tap a person and the address/invite
+   is sent as a real message into that private chat.
+2. **Send to AetherMesh groups** - your groups as their own
+   horizontal row of round avatar + name cells. Tap a group and
+   it is sent into that group chat. (A group's own invite is
+   never sent into itself.)
+3. **Other apps** - its own horizontal row of separate round
+   icons, each with its label underneath: Your story, Messenger,
+   WhatsApp, WhatsApp Status and More. Messenger opens Messenger,
+   WhatsApp and WhatsApp Status open WhatsApp, and Your story
+   and More open the normal Android share sheet with all your
+   apps. If a tapped app is not installed, the Android share
+   sheet opens instead, so a tap never dead-ends.
+
+Sent state is honest: "Sent to <name> - Queued (delivered only
+on their receipt)".
+
+### Everything from 10.8.0 kept
+Add by onion address, five fully separate styles, no fake/demo
+state, strong R8 obfuscation, Decoy kept, all feature settings
+default ON, unlimited relay (private + public), name once,
+automatic #ID, invite-only private groups, real background
+notification.
 
 ## What you can do with AetherMesh
 
@@ -288,6 +305,6 @@ invite-only private groups, real background notification.
 
 ## Version
 
-AetherMesh **10.8.0** (versionCode 110), Android 8.0+ (minSdk 26,
+AetherMesh **10.9.0** (versionCode 111), Android 8.0+ (minSdk 26,
 targetSdk 34), whole direct-install APK, full size, no internal cuts.
 Engineered by Shahriar Hasan.
