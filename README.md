@@ -1,4 +1,4 @@
-# AetherMesh 10.9.0
+# AetherMesh 10.10.0
 
 **Engineered by Shahriar Hasan**
 
@@ -11,11 +11,37 @@ automatic online-to-offline bridge connect distant and offline users into the
 same mesh. No account, no phone number, and no central server holding your
 messages: conversations live only on the participants' own devices.
 
-This document is the full English README and the 10.9.0 release notes. It
+This document is the full English README and the 10.10.0 release notes. It
 lists every feature, what you can do with the app, how to use each feature
 step by step, what is new in this update, and the honest limits.
 
 ---
+
+## What's new in 10.10.0
+
+Phone screenshots/video showed: the header title wrapping as
+"Aet / her / Me", giant menu/gear icons, bottom text (Chats,
+PTT, "Talking to") clipped under the bottom bar, ghost text
+after switching tabs or leaving a chat, and the popup covering
+the composer/record bar. Fixed:
+
+- Header: "AetherMesh" is one auto-fitting line at any font
+  size; Running/Linked status sits under the title instead of
+  squeezing it; menu/gear/back icons are smaller with inset
+  glyphs everywhere (composer icons included).
+- Every tab page now scrolls in the space above the bottom
+  bar, so bottom content is always reachable and never
+  clipped. Switching tabs starts at the top.
+- Tab/chat switches force a full repaint: no ghost text from
+  the previous screen or the closed chat composer.
+- The popup is kept, but anchored at the top of the screen so
+  it never covers the composer or the voice record bar.
+- Visibility, everywhere: private chat is visible only to
+  sender and receiver; group and private-group/PIN chat only
+  to members; public channels are for everyone. Relay phones
+  carry encrypted packets they cannot read. Your own sent
+  message/voice shows in your chat immediately with honest
+  Queued status until the receiver's receipt arrives.
 
 ## What's new in 10.9.0
 
