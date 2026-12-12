@@ -1,303 +1,55 @@
-# AetherMesh 10.13.0
+# AetherMesh 10.14.0 — Chrome Falcon
 
 **Engineered by Shahriar Hasan**
 
-AetherMesh is an offline-first mesh messenger and walkie-talkie. Phones talk
-directly to each other over Bluetooth LE, Wi-Fi Direct / Wi-Fi Aware, and the
-local network (LAN), and relay each other's encrypted packets hop by hop, so a
-message can travel far beyond the range of a single phone. When internet is
-available, an online path (Nostr relays, optionally through Tor) and an
-automatic online-to-offline bridge connect distant and offline users into the
-same mesh. No account, no phone number, and no central server holding your
-messages: conversations live only on the participants' own devices.
+AetherMesh is a real offline walkie-talkie, Direct-ID messenger and tactical mesh app. Phones relay for each other over Bluetooth LE and Wi-Fi Direct/LAN with **unlimited/infinity hops** in Public, Private, Group, Private Group and voice — messages travel phone-to-phone-to-phone as far as the chain of devices reaches. Online, it bridges through Tor (real onion identity) and Nostr relays. Nothing is fake or simulated: status is honest (queued is not delivered, real last-seen/heartbeat only).
 
-This document is the full English README and the 10.13.0 release notes. It
-lists every feature, what you can do with the app, how to use each feature
-step by step, what is new in this update, and the honest limits.
+## What's new in 10.14.0
 
----
+- **Final logo: Chrome Falcon** (3D black-chrome falcon, glowing cyan eye, emerald-cyan mesh feathers). The old hexagon logo is gone everywhere: Android launcher + adaptive icon, splash, in-app header/empty states, Windows `.ico`, Linux hicolor icons, desktop and Apple icon assets.
+- **International-style splash animation** (~1.2 s, tap to skip, never delays use): node ignites → mesh lines draw the Falcon → eye glow → light sweep → signal rings → "AetherMesh / Engineered by Shahriar Hasan" → logo flies toward the header. Samsung Flat style gets a short, calm splash.
+- **Alive in-app logo**: gentle glow pulse, mesh-node twinkle, light sweep, touch press/spring, and real TX (red) / RX (green) / RELAY (cyan) ring reactions from live mesh activity. Calms automatically below 20% battery and stays static in Samsung Flat.
+- **All-time Falcon screen effects** (Settings → Falcon screen effects, all toggleable, battery-aware):
+  - *Floating Falcon bubble* over other apps (needs "display over other apps" permission): tap opens AetherMesh, drag moves it, long-press hides it; ring shows real TX/RX/RELAY state.
+  - *Animated Falcon live wallpaper* for home/lock screen with signal rings and node twinkle; calms below 20% battery.
+  - *Home-screen widget* "AetherMesh Falcon" with honest link status (NODE LINKED / SIGNAL LOST); tap opens the app. Add it via long-press home screen → Widgets.
+  - *Edge glow* on incoming messages (needs overlay permission), on by default, calm in low power.
+  - Honest OS limit: launcher icons cannot animate continuously on Android/iOS — the launcher Falcon is a sharp static icon; the animation lives in the splash, app, bubble, wallpaper and widget.
+- **Anti-reverse-engineering, strengthened and verified in the built APK**: R8 full shrinking + obfuscation with dictionary renaming and class repackaging (verified: dex classes are `A1`, `B0`, `C2`…; original class names such as `Logic` do not appear), no SourceFile/LineNumber/LocalVariable debug info, `debuggable=false` in the manifest, log stripping, encoded sensitive strings (relay/update endpoints), encrypted text assets, signature-certificate verification against Shahriar's known key with an honest "unknown signing key / may be tampered" warning, debugger + Frida/instrumentation marker scan, root (su) and test-keys warnings (warnings inform, they never fake-block the owner), cleartext traffic disabled (system trust anchors only), no secrets/keys/tokens in source or APK (verified by string scan). Honest limit: obfuscation makes reverse engineering hard, not impossible. Custom native-code logic is not in this build (no NDK in the build environment; Tor already runs as native libraries).
+- Everything from 10.13.0 stays: bottom-menu/touch/back fixes in every style, QR friend save, online audio/video calling, unlimited-size chunked/resumable online file sending, Tor onion messaging.
 
-## What's new in 10.13.0
+## All features
 
-Phone report (2026-12-11 night, Samsung Flat): **the bottom menu did
-not work** — tapping Local / Private / Group / Voice / Settings did
-not switch tabs. Fixed at the root, plus two things visible in the
-same video:
+- **Mesh relay, unlimited hops**: Public, Private, Group and Private Group traffic and voice all relay phone-to-phone with chunk deduplication (loops/storms prevented), smart routing and dead-drop store-and-forward. Range grows with every intermediate device; there is no artificial hop limit.
+- **Walkie-talkie voice**: push-to-talk with hands-free lock, TX/RX/RELAY indicators, speaker/earpiece/Bluetooth output switching, Auto-Play or Tap-to-Play queue, pro voice recording (waveform, hold-to-record, slide-to-cancel, replay buffer).
+- **Frequency tuner**: virtual channels 100.00–999.99 MHz in 0.01 steps with favorite channels. Same frequency = same in-app channel for voice/message/relay over the Bluetooth/Wi-Fi mesh; different frequency = separate channel. It does not receive FM radio and does not talk to hardware walkie-talkies — both sides need AetherMesh.
+- **Private PIN channels, Direct callsign/ID targeting, squad roster** with per-member alert tones, mute, range-entry alerts and live `NODE LINKED / SIGNAL LOST`.
+- **Identity & discovery**: Public / Private / Group segmented; name entered once at first open (no profile edit); automatic `#`-ID (never user-entered, no demo name/address prefilled); nearby public people auto-show with Connect; private and private groups are invite-key only and invisible to uninvited people; private-group invite link; QR friend info — scan shows info + Save, tap Save and the contact is kept permanently.
+- **Encryption & Tor**: end-to-end encryption for private communication (relay nodes cannot read private payloads), real Tor with onion identity and add-by-onion-address. Private/Tor is one conversation: nearby offline without an onion address, far online via onion/Tor (onion address needed).
+- **Chat**: full-page conversations, Messenger-like chat list and bottom chat options, composer never covered, timestamps/date dividers, signal/hop badge per message and voice note.
+- **Online calls & files**: audio/video calling with accept/decline, mute, speaker, camera switch and no false "connected" state; file sending with no artificial size limit, chunked and resumable with progress, no central server storing files.
+- **Auto-delete**: 1/6/12/24/48 hours plus custom, with a top banner showing the rule. Saved contacts/info survive restart and update; only manual delete or panic wipe removes them — auto-delete/storage cleanup never deletes saved contacts.
+- **Storage**: 100 MB default local cap (customizable), warning at 85–90%, oldest data deleted first at cap, manual clear and panic wipe.
+- **Battery**: below 20% the app self-preserves — close/direct signals remain, heavy relay and effects calm down; zero-loop idle.
+- **Safety**: stealth quick-mute, Decoy, PIN lock, panic wipe. All settings ON by default except safety settings (stealth/decoy/PIN/live location).
+- **Offline map**: GPS pin, search, live movement of consenting squad members (Map under the chat ＋ button).
+- **Background**: real heartbeat/background notification designed to survive Recents swipe on Android; iOS background limits apply honestly.
+- **Five fully separate styles** transforming the whole app: Origin Glass/Water (bottom-nav drag/swipe only here), Liquid Glass, Only 3D, Samsung Flat, 3D+Flat Mixed. Only the selected style's effects run; no always-on bubble; touch/back/bottom-menu work in every style; settings reachable from every screen; auto-fit on all phone screens; effects scale down on low-end phones, features are never removed.
+- **Updates**: online update check plus offline notice from a newer nearby version; tapping Update performs it in-app; new versions work with the old app.
+- **Cross-platform family**: Android (8.0+), Windows 10/11 and modern Linux (desktop jar + runners, no compiling), Mac (10.13+), iOS 15+ source (iPhone install needs TestFlight or AltStore 7-day refresh; iPhone build/testing not done yet).
 
-- **Bottom menu tap fixed in every style.** Root cause: the bottom
-  navigation touch handler returned `false` on finger-down
-  (`ACTION_DOWN`) in every style except Origin Glass/Water, so
-  Android never delivered the finger-up event where the tab switch
-  lived. Origin only worked because its drag branch consumed the
-  down event. Now finger-down is consumed in all five styles, a tap
-  switches tabs everywhere, the labels and indicator can never eat
-  the tap, and the bar stays on top after style switches, sheet
-  closes, chat closes and keyboard open/close. Dragging/swiping the
-  indicator remains **Origin Glass/Water only**, exactly as ordered;
-  in Liquid Glass, Only 3D, Samsung Flat and 3D+Flat Mixed the bar is
-  plain tap.
-- **About/version text is always current.** About showed an old
-  hardcoded "10.10.0". Every version text (About, Version & family,
-  update check, desktop title, network user-agents) now reads the
-  actual current version dynamically; no hardcoded old version
-  remains in user-facing text.
-- **Ghost overlap fixed.** Page, tab, sheet and scroll transitions
-  now paint an opaque background and force-repaint the whole view
-  tree, so the previous page (Settings/menu/contacts/Private) can no
-  longer show through doubled over the new one.
+## How to use
 
-Everything from 10.12.0 is preserved: Samsung Flat freeze/black
-screen fix, friend QR save, unlimited online large-file/video/voice
-transfer, online audio/video calls, real Tor with onion identity and
-add-by-onion-address, five fully separate whole-app styles (bottom
-drag only in Origin), native share rows, copy popup, honest
-queued/sent/delivered states, Decoy, and R8 obfuscation.
+- **Android**: download `AetherMesh-10.14.0.apk`, open it, allow install from your browser/files app if asked, then open AetherMesh and enter your name once. Grant Bluetooth/location/notification permissions so the mesh can find nearby phones.
+- **Windows**: download the combined zip, unzip, double-click `run-aethermesh.bat` (Java 17+ required).
+- **Linux/Mac**: unzip, run `./run-aethermesh.sh` (Java 17+ required).
+- **Talk**: pick a frequency or channel, hold PTT to talk, release to listen; tap the lock for hands-free. Same frequency/channel on both phones = same conversation.
+- **Add a friend**: show/scan the QR code, tap Save; or share your invite key/onion address for private chat. Private groups join by invite link/key only.
+- **Falcon effects**: Settings → Falcon screen effects → turn on the floating bubble (allow "display over other apps"), set the live wallpaper, toggle edge glow; add the widget from your home screen's Widgets list.
+- **Styles**: Settings → style picker; the whole app changes. Bottom-nav drag works only in Origin Glass/Water, by design.
 
-## What you can do with AetherMesh
+## Honest status
 
-- Message nearby people with **no internet and no mobile network**, directly
-  phone to phone.
-- Reach people far away through a chain of relay phones — unlimited hops,
-  in private chats, groups and public channels alike.
-- Use it as a **walkie-talkie**: hold to talk on a frequency channel, or send
-  voice messages with a professional recorder.
-- Chat privately with end-to-end encryption; relay phones carry sealed
-  packets they cannot read.
-- Create private groups that only invited people can see or join.
-- Send photos, files, stickers, reactions, polls and location pins.
-- Bridge online and offline: a message sent online is delivered to an
-  offline phone when any nearby phone with internet bridges it into the
-  mesh, automatically.
-- Route the online path through **Tor** and publish a Tor onion identity
-  address so people can reach you without knowing who you are.
-- Use an **offline map** with pins, saved places, search and opt-in live
-  location sharing over the mesh.
-- Keep working in the background: the mesh keeps relaying after you swipe
-  the app away from Recents.
-- Protect yourself with a PIN lock, Stealth mode, Decoy mode and Panic Wipe.
-- Update inside the app when a new version is published, and be notified
-  about updates even offline through the mesh.
-
----
-
-## How to use each feature, step by step
-
-### First open: your name and #ID
-1. Open AetherMesh. The name field is empty — there is no demo name.
-2. Type your own name once and confirm. It cannot be edited later, so
-   choose carefully.
-3. Your **#ID** (for example #250) is generated automatically and is unique
-   to your install. You never type it.
-4. Allow Bluetooth, Wi-Fi, location (needed by Android for Bluetooth
-   scanning), microphone and notification permissions when asked.
-
-### Nearby people and Connect (Local / Public)
-1. Open the **Local** tab. Nearby public AetherMesh users appear
-   automatically with signal strength and hop count.
-2. Tap **Talk** to speak on the public channel, or **Connect** beside a
-   person to open a private end-to-end encrypted chat with them.
-3. If nobody is near, the list honestly says so. Messages you send are
-   queued and relayed when a path appears.
-
-### Private chat
-1. Open the **Private** tab, or tap Connect beside a nearby person, or add
-   a saved contact by name + ID / QR code.
-2. Type in the Messenger-style bottom bar: **+** for tools, camera for a
-   photo, gallery for images/files, microphone for voice, emoji inside the
-   text field, like button that becomes Send while typing.
-3. A message shows **Queued** until a real receipt arrives; delivered and
-   seen ticks come only from real receipts. The hop count under a message
-   shows how many relay phones it crossed.
-4. Private packets are end-to-end encrypted and relay unlimited hops;
-   relay phones cannot read them.
-
-### Voice messages (professional recorder)
-1. Press and hold the microphone: a live waveform and red timer show while
-   you record.
-2. Slide left to cancel, slide up or tap to lock hands-free, release to
-   send.
-3. With the eye/preview option you can listen before sending, then Send or
-   delete.
-4. Voice bubbles show waveform and duration; tap to play/pause, and use
-   1x / 1.5x / 2x speed.
-
-### Walkie-talkie (Voice tab)
-1. Open the **Voice** tab and tune the frequency dial (or pick a saved
-   favourite). Everyone on the same frequency hears you.
-2. Hold the big **PTT** button to talk; release to listen. A hands-free
-   lock is available for long transmissions.
-3. PIN channels: enter a PIN to join a private voice channel; only people
-   with the same PIN can hear.
-4. Voice packets relay through nearby phones like messages, unlimited hops.
-
-### Groups (private, invite-only)
-1. Open the **Group** tab and create a private group.
-2. Tap **Invite link** to share it: Android share sheet, Copy link, or QR
-   code. The link carries the real group key, expires in 7 days, and is
-   refused if tampered with or expired.
-3. The invited person taps the link (or pastes it / scans the QR), confirms,
-   and joins. People who were not invited cannot see the group at all.
-4. Group chat works like private chat: text, voice, photo, file, reactions,
-   polls, pins — all encrypted, all relayed unlimited hops.
-
-### Online chat and the online/offline bridge
-1. Everything is ON by default: Settings → Online path, Bridge and Mailbox
-   are already enabled. You do not need to change anything.
-2. When both phones have internet, messages go directly online — no middle
-   phone is needed, however far apart you are.
-3. When the receiver has no internet, the message waits and is bridged in
-   automatically as soon as any nearby phone with internet appears. The
-   bridge phone cannot read private contents.
-4. When you have no internet but someone nearby does, you still receive
-   online messages through that bridge.
-
-### Tor and Tor identity
-1. Open **Settings -> Tor** (gear icon works from every screen).
-2. Keep internet on and watch the percentage. You are connected
-   only when the headline shows **Connected - 100%** with a full
-   progress bar. "Connecting - N%" means not connected yet; online
-   traffic waits (fail-closed, never leaks direct).
-3. If it shows "Tor could not connect", the real reason is printed
-   on the page, auto-retry runs with backoff, and **Retry Tor**
-   tries again immediately.
-4. Your onion address appears on that page. It is shareable
-   (Copy / Share / My onion QR) only at Connected 100%; before
-   that it is marked "not live yet".
-5. To message someone by onion address: **Private -> Add by
-   onion address**, paste/scan their address, Save & open chat.
-   See "Add by onion address" in What's new above.
-6. Stealth/Decoy silence Tor completely.
-
-### Offline map and live location
-1. Inside a chat, tap **+ → Map**.
-2. Pan and pinch-zoom; your GPS position, compass, pins (you, contacts,
-   SOS, shared, saved places), distance/bearing and route line are shown.
-3. Long-press to drop a pin, search by coordinates or saved place, and
-   share a pin over the mesh.
-4. Turn on live location sharing to let chosen people see you move over the
-   mesh; stop it any time. Sharing is opt-in and off by default.
-5. Map tiles download once while online, then work fully offline
-   (© OpenStreetMap contributors). A tactical grid shows where no tiles are
-   cached yet.
-
-### Background running (survives Recents swipe)
-1. The ongoing notification is real: it shows live links, relayed count and
-   uptime from a heartbeat, and disappears if the service truly dies.
-2. Swipe AetherMesh away in Recents — the notification must stay and its
-   counters keep changing. That is your proof it is running.
-3. Tap **Stop** on the notification to stop it; reopen the app to restart.
-4. On Vivo/iQOO, Xiaomi, Samsung, Oppo/Realme/OnePlus, open
-   **Settings → Background running** and follow the exact autostart /
-   battery steps for your brand, or the phone may kill the service.
-   Force Stop always stops everything until you reopen the app.
-
-### Styles and appearance
-1. Open **Settings → UI style** and pick one of the five styles listed
-   above. Only that style's effect, shape, depth and animation run —
-   everywhere, with no mixing.
-2. Glass/3D intensity sliders, colour themes, custom RGB accent and
-   wallpapers are in the same place. A style-named wallpaper applies only
-   inside its own style.
-3. The layout auto-fits small and large phones.
-
-### Security: PIN, Stealth, Decoy, Panic Wipe
-1. **Settings → Security & lock**: set a PIN. The app then asks for it on
-   open; wrong attempts are rate-limited.
-2. **Stealth** hides presence and stops online/Tor activity.
-3. **Decoy**: a separate PIN opens a harmless-looking app with none of your
-   real contacts, groups or settings visible and nothing sendable. It
-   protects you if someone forces you to unlock the phone.
-4. **Panic Wipe** permanently erases identity, contacts, groups, messages,
-   drafts and keys from the phone. Saved contacts are never auto-deleted
-   by anything else — only your manual delete or Panic Wipe removes them.
-
-### Battery behaviour
-- Below 20% charge your phone sends sparse, low-rate signals to save power
-  and relays only through nearby strong-signal phones; higher-charge phones
-  scan continuously and catch those signals over Bluetooth or Wi-Fi.
-- Each relay phone re-transmits freshly, so signal strength resets every
-  hop, using adaptive minimum reliable transmit power. Message data stays
-  byte-identical through relay; only hop metadata changes.
-- Phones auto-connect and auto-reconnect when they come back in range.
-
-### Updates
-1. **Settings → Check for update** asks GitHub for the latest release (only
-   when you tap; never on launch, never in Decoy/Stealth) and offers
-   Download & install inside the app. Your name, #ID, contacts, groups,
-   messages and settings stay intact.
-2. Offline, a newer nearby version announces itself over the mesh
-   ("New update available") without downloading anything.
-3. New versions keep working with old versions on the mesh.
-
-### Backup, QR and search
-- **My QR** shares your identity for adding; scan a QR to add a person or
-  join a group.
-- **Backup / Restore** exports an encrypted backup of identity, contacts
-  and groups; restore it on a new phone with your password.
-- **Search** finds people by name or #ID and messages by text.
-
-### Desktop and Apple
-- The Desktop zip runs on Windows 10/11, modern Linux and macOS 10.13+
-  (Java required) and joins the same mesh family.
-- The Apple zip is iOS 15+ source. Installing on iPhone needs TestFlight
-  (Apple Developer account) or AltStore with a 7-day refresh; it is not
-  compiled or phone-tested yet.
-
----
-
-
-### Save a friend by QR (10.12.0)
-1. Friend opens **Private → My QR** (or profile My QR).
-2. You tap **Private → Scan friend QR** and point the camera.
-3. Their name, #-ID, onion (if any) and key fingerprint appear
-   with a **Save friend** button. Tap it — saved permanently,
-   chat opens. Fake/tampered QR is refused.
-
-### Send a huge file/video/voice online (10.12.0)
-1. Open the private chat, tap ＋ → File, pick anything —
-   no size limit online, even 19 GB.
-2. Progress %, speed, Pause/Resume and Cancel are shown;
-   Hide keeps it sending. Interrupted? Send the same file to
-   the same friend again to resume.
-3. Friend opens **Private → Transfers**, sees the size, taps
-   **Accept**. Received ✓ appears only after hash verification.
-
-### Audio / video call online (10.12.0)
-1. Open the private chat, tap 📞 (audio) or 🎥 (video).
-2. Calling → ringing → connected only when they accept.
-   No net/offline shows "not reachable" honestly.
-3. In call: Mute, Speaker, Video on/off, Switch camera,
-   End call. Incoming: Accept/Reject; missed calls are
-   recorded in the chat.
-
-## Honest limits
-
-- **Not yet proven on real phones end-to-end.** The 2–3 phone mesh test
-  (Bluetooth/Wi-Fi delivery, PTT, relay, private hops, low-battery catch,
-  background survival on Vivo, Tor bootstrap to 100%, invite-link join on a
-  second phone, online/offline bridge delivery) still needs to be run on
-  real devices. Automated tests, build, signing and structure are verified;
-  phone behaviour is the remaining proof.
-- A message can only travel where a path exists: relay phones, a bridge
-  phone, or internet. A completely isolated phone cannot be reached.
-- iOS is source only: not compiled, not signed, no Tor in the iOS source.
-- LoRa support is code-complete but untested without LoRa hardware.
-- Desktop has no Tor (the bundled Tor binary is Android-only).
-- Satellite connection by app alone is impossible; it needs satellite
-  hardware in the phone and the provider's permission.
-- Phones have no through-wall infrared sensor, so exact position in another
-  room cannot be shown; same-Wi-Fi live location plus signal-strength
-  estimates are offered and labelled as estimates.
-- Reverse engineering can be made very hard (R8 obfuscation, encrypted
-  strings/assets, tamper warnings) but never impossible for any app.
-- This APK is debug-signed. Before wide distribution, sign with your own
-  release keystore and keep it backed up forever; switching keys later
-  forces buyers to reinstall once.
-
----
-
-## Version
-
-AetherMesh **10.13.0** (versionCode 115), Android 8.0+ (minSdk 26,
-targetSdk 34), whole direct-install APK, full size, no internal cuts.
-Engineered by Shahriar Hasan.
+- Unit test suite (including new ChromeFalcon114 tests) passes; APK builds, signs (v2+v3) and verifies; icon resources, services, wallpaper and widget declarations verified in the APK; obfuscation verified in the dex.
+- **Phone test pending**: launcher icon appearance, splash, bottom menu/touch/back in every style, bubble/wallpaper/widget/edge-glow on a real phone, background Recents swipe, 2–3 phone mesh relay and two-phone onion message still need Shahriar's phone(s). Not claimed as phone-proven.
+- LoRa untested. iPhone build/testing not done. Emulator testing is not possible in the build environment.
