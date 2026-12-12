@@ -1,6 +1,6 @@
 # AetherMesh
 
-# AetherMesh 10.24.0
+# AetherMesh 10.25.0
 
 Engineered by Shahriar Hasan. Opens straight to home (no intro), creative AM mesh logo, offline map, four styles (Origin Glass/Water, Liquid Glass, Only 3D, 3D+Glass), glass UI, per-style action effects, no floating overlay, no camera motion.
 
@@ -22,6 +22,8 @@ Open a chat, tap ＋ Chat tools, pick a section (Safety / Mesh / Chat / Send & t
 
 ## Honest status
 Candidate awaiting phone confirmation: cold launch, touch/nav in each style, two-phone mesh, compass/GPS accuracy, voice transcript availability, widget taps, iPhone and LoRa are untested on real hardware here. Same signing key as 10.23.0 — installs over it, data kept, protocol unchanged.
+
+Logo: simple clean final logo everywhere (launcher safe-zone, header, widget, desktop).
 
 
 Download the latest APK or the Android-Windows-Linux-Mac package from Releases.
