@@ -1,4 +1,24 @@
-# AetherMesh 10.14.0 — Chrome Falcon
+# AetherMesh 10.15.0 — Portal Ring Falcon
+
+**IMPORTANT — signing key change:** this build is signed with the new private release key. Uninstall the old AetherMesh first (back up contacts in-app first), then install 10.15.0. Users who have not updated can still connect with 10.15.0 — the mesh/chat/voice/Tor protocol is unchanged and backward compatible.
+
+## What's new
+- **Portal Ring intro:** black screen, ghost Falcon emerges with mist trail, flies fast circles around the centre logo drawing a glowing portal ring, dives through it — logo blooms, eye flares, ring shatters into particles, name appears, ghost Falcon flies up to the header and roams free. ~1.9s, tap to skip, never delays use.
+- **Logo glows all the time:** strong emerald-cyan bloom halo, thick pulsing rings, twinkling mesh nodes, bright sweep, eye flare; the Falcon inside the logo is alive (breathing, look-around eye, feather shimmer). Bigger header logo (54dp).
+- **Roaming full-body flying Falcon** (not the square icon): wanders the app on smooth flight paths with banking, wing flap and glowing trail; occasionally swoops to the logo — touch burst with shockwave rings, sparkles, spring reaction and haptic; merges/rest and ghost-emerges. Tap the logo and it swoops to it.
+- **Floating Falcon over other apps actually appears:** first-run onboarding card explains it and takes you to Android's "display over other apps" permission in one tap; after granting, it auto-starts on resume/boot, roams the screen, drag to move (edge-snap), tap opens AetherMesh, long-press hides. Settings shows honest status (ON / permission missing / OFF). Live wallpaper, widget and edge glow in Settings → Falcon screen effects.
+- **Falcon effect per action (honest states):** idle slow orbit+soft glow; typing attentive twinkle; sending/TX red-orange flare+fast orbit; receiving/RX green pulse; relay cyan speed-up+rings; queued amber slow blink; delivered emerald flare; PTT voice-reactive rings; listening soft rings; incoming call urgent pulse; in-call breathing glow; Tor connecting purple spin / connected purple-cyan; searching radar sweep; NODE LINKED green, SIGNAL LOST grey-red; SOS red strobe; file progress ring; error red; success gold sparkle; stealth/decoy dim. Online = cyan/blue, offline mesh = emerald.
+- **One Falcon design language everywhere:** black-chrome + emerald-cyan glow, mesh-node motifs across splash, header, chat, composer, PTT, settings, map, empty states, dialogs, widget, wallpaper and floating Falcon; five whole-app styles (Origin Glass/Water, Liquid Glass, Only 3D, Samsung Flat, 3D+Flat Mixed).
+- **Anti-reverse-engineering hardened:** private release signing key (RSA 4096), own class/method names obfuscated (only Android framework callback names remain readable in a JADX re-test), sensitive endpoints encoded, no debug info, mapping file never published.
+
+## What AetherMesh does / how to use
+Offline walkie-talkie + Direct-ID messenger + tactical mesh: unlimited relay hopping in Public/Private/Group/voice (intermediate phones carry messages further), virtual frequency channels 100.00–999.99 MHz with favourites, PIN channels, Direct callsign/#-ID, squad roster, QR contact save, full-page chats, pro voice recording, PTT + hands-free lock, end-to-end encrypted private chat, real Tor with onion address for far online contacts, online audio/video calls and unlimited chunked file sending, offline map, SOS, auto-delete, storage cap, stealth/decoy/panic wipe. Pick a style in Settings; enable Falcon screen effects there; same frequency = same channel, both sides need AetherMesh. Engineered by Shahriar Hasan.
+
+Phone test pending: launcher icon, Portal Ring intro, constant glow, roaming/merge/ghost, floating Falcon after permission, every style touch/back, 2–3 phone mesh, onion message, background swipe.
+
+---
+
+# Previous release notes (10.14.0)
 
 **Engineered by Shahriar Hasan**
 
