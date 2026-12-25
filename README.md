@@ -1,6 +1,18 @@
-# AetherMesh 10.33.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.34.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.33.0 (logo wave + ultra pro max overhaul + backend)
+## What's new in 10.34.0 (home card cleaned + animated widget)
+- **No boxed logo on Home:** the black-square logo is removed from the home
+  card entirely — wave/background only there. The outside launcher logo
+  stays exactly the same.
+- **Animated logo widget:** Android launcher icons are static by design, so
+  the animated logo+wave lives in a home-screen widget (long-press home
+  screen -> Widgets -> AetherMesh): same transparent logo, living wave,
+  stronger voice pattern while speaking, tap opens the app, PTT/SOS
+  shortcuts and real link status. It follows your Logo wave settings.
+- Logo transparency fixed everywhere (in-app, preview, wallpaper, widget):
+  no black square/container, wave rings fully visible beyond the logo.
+
+## 10.33.0 (logo wave + ultra pro max overhaul + backend)
 - **Logo wave (not wallpaper):** living signal rings around the logo on the
   Home (Local) screen, moving on their own like the live-wallpaper preview —
   inside the app. It stays ON in the background (your setting is saved and
