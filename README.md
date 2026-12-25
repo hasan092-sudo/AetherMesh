@@ -1,24 +1,32 @@
-# AetherMesh 10.32.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.33.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.32.0 (install fix — developer certificate)
-- **Install fix:** the APK is now explicitly signed with **v1 (JAR) + v2 + v3**
-  APK signature schemes using the same private developer key as every release
-  since 10.15.0, and the build **fails** unless `apksigner` (v1+v2+v3) and
-  `jarsigner` both verify the developer certificate inside the APK. This
-  addresses the iQOO/Vivo V-Appstore installer error "App not installed as
-  package appears to be invalid. The APK is missing the developer certificate."
-- **Update download safety:** before opening the installer, the in-app updater
-  now verifies the downloaded APK's developer certificate matches the installed
-  app; an incomplete/corrupt download is deleted and Retry starts fresh instead
-  of handing an invalid package to the installer.
-- If a previous download still fails: delete the old downloaded file, download
-  10.32.0 fresh (complete file), and install it. It installs over 10.15.0+
-  keeping data (same key/package/protocol). Only a pre-10.15.0 debug-signed
-  install would need uninstall first (different key — back up inside the app
-  first, as uninstall removes app data).
-- Kept: Daylight theme + Dark/Light Auto, diagram-first serial organisation
-  (Settings → App map), launch update box + daily background update
-  notification, resumable update download, 4 styles, offline map, 17 features.
+## What's new in 10.33.0 (logo wave + ultra pro max overhaul + backend)
+- **Logo wave (not wallpaper):** living signal rings around the logo on the
+  Home (Local) screen, moving on their own like the live-wallpaper preview —
+  inside the app. It stays ON in the background (your setting is saved and
+  the animation resumes when you return).
+- **Voice wave:** while speaking — PTT, TX, RX or a call — the wave switches
+  to a stronger voice-reactive equalizer pattern, clearly different from the
+  calm idle rings.
+- **Make it yours:** Settings -> **3 · Motion & effects** has a live preview
+  plus Logo wave ON/OFF, Wave colour (Auto accent/Cyan/Emerald/Violet/Gold/
+  Rose/Ice white), Wave speed, Wave glow, Wave size, Voice wave ON/OFF and
+  Voice strength. Everything is saved and survives update/restart. Turning
+  it OFF leaves one calm ring; you can turn it back ON any time.
+- **Ultra pro max visual overhaul, every screen:** aurora + mesh-constellation
+  backdrop, palette-aware premium cards/buttons/dialogs/nav/chat bubbles
+  (your colour theme now drives every surface; Daylight light theme fixed),
+  bigger typography, premium section headers and spacing, status chip,
+  theme-driven PTT disc. All 4 styles keep their own character.
+- **Backend premium:** relay forwarding on its own bounded thread (store/crypto
+  never delays forwarding), SQLite WAL + indexes + cached storage size (UI
+  refresh no longer sums the whole store), faster online relink, malformed
+  packets counted honestly. Mesh/Tor/link, unlimited relay, battery tiers
+  and protocol unchanged — old versions still connect.
+- Kept: diagram-first serial organisation (Settings -> App map), launch
+  update box + daily background notification, resumable cert-verified update
+  download, v1+v2+v3 signing gate, Daylight + Dark/Light Auto, offline map,
+  17 features. Installs over 10.15.0+ keeping data (same key/package).
 
 See PROTOCOL-INTEROP.md for the version matrix and how every platform connects. Desktop: ready-to-run JAR (Java 8+, no compile) in desktop/. Apple: Swift source in apple/ (iOS 15+/macOS 12+, compiled by GitHub Actions macOS runners; real iPhone install needs Apple signing/TestFlight).
 
