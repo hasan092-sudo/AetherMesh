@@ -1,4 +1,11 @@
-# AetherMesh 10.37.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.38.0 — family mesh: Android • iOS • Windows • Linux • macOS
+
+## What's new in 10.38.0 (premium redesign + features on home)
+- ✨ New features card on the home screen under your profile: screen share,
+  floating bubble, verification & block, call recordings, bio/photo,
+  transfers (MB/s) — one tap each. Screen share first in Chat tools.
+- Premium redesign on every screen: minimal glass surfaces, hairline
+  edges, one accent, generous whitespace (Air-pattern study, own design).
 
 ## What's new in 10.37.0 (Air-inspired additions, nothing removed)
 - **Verification code:** same 6-digit code on both phones (Settings -> 7 ·
