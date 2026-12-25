@@ -1,4 +1,7 @@
-# AetherMesh 10.39.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.40.0 — family mesh: Android • iOS • Windows • Linux • macOS
+
+## What's new in 10.40.0 (video call verified)
+Labelled Call/Video buttons in every private chat; camera uses a supported preview size; video throttled ~5fps for mesh; call media only from your call peer while connected.
 
 ## What's new in 10.39.0 (relay proof) + 10.38.0 (premium redesign)
 - **Relay once per phone, full strength, unlimited hops:** sender-bound
