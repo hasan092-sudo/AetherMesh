@@ -1,33 +1,13 @@
-# AetherMesh 10.30.0
+# AetherMesh 10.31.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-Engineered by Shahriar Hasan. Offline walkie-talkie + Direct-ID messenger + tactical mesh. Opens straight to home (no intro), offline map, four styles (Origin Glass/Water, Liquid Glass, Only 3D, 3D+Glass), per-style action effects, no floating overlay, no camera motion.
-
-## App map (diagram-first organisation)
-Header (every tab): ☰ Menu | AetherMesh + status | ⚙ Settings
-1 Local — Profile → Search/Add → Frequency/Scan/Area/Open chat → Nearby → Chats
-2 Private — People, Add person, Scan QR, Add by onion → Your people → Private chats
-3 Group — New private group, Join, Invite link, PIN, Forum → Your groups → Group chats
-4 Voice — Channel → PTT → Hands-free → TX/RX/RELAY → Replay
-5 Settings — 1 Appearance → 2 Visual style → 3 Motion & effects → 4 Sounds & touch → 5 Logo/wallpaper/widget → 6 Data & update → 7 Privacy & relay
-Chat — Messages → Composer (+ tools: Safety / Mesh / Chat / Send & tools)
-In-app: Settings → 6 · Data & update → App map.
-
-## New / fixed in 10.30.0
-- Seamless update: big update box on launch (version + changelog + one-tap Download & install), daily background check with notification, resumable download (Retry continues where it stopped), What's New shown once after updating. Honest Android limit: the whole APK downloads and installs over the old app (no partial install outside Play); contacts, identity and data stay saved.
-- Bug audit fixes: translucent cards in 3 styles made fully opaque (overlap/ghost root), theme-matched solid background (light themes no longer forced dark), stale "AM" labels renamed to AetherMesh (widget/wallpaper/settings), stale update text corrected, desktop package version aligned.
-- Premium polish kept: bigger mesh-nodes + voice-wave logo, clean bottom nav, numbered settings groups, tidy segmented features.
-
-## What you can do / how to use
-- Local: nearby public people + frequency channels (100.00–999.99 MHz virtual channels over Bluetooth/Wi-Fi mesh). Private: one-to-one E2E people chats, Tor/onion for far contacts. Group: private groups, PIN channels, forums, invite links. Voice: PTT walkie-talkie, hands-free, replay. Settings: numbered groups above.
-- Full-page chats, voice notes + transcript, online audio/video calls, large resumable files, offline map with live movement, QR contact save, SOS, Mesh Health Map, Compass, Scheduled Message, Reactions, Offline Translate BN-EN, Nearby Alert, Emergency Broadcast, Dark/Light Auto, Widget PTT/SOS.
-- Relay is unlimited/infinity hops in Public, Private, Group and voice; private communication is end-to-end encrypted; saved contacts survive restart/update; old versions still connect (protocol unchanged).
-
-## Honest status
-Candidate awaiting phone confirmation: cold launch, launch update box, background notification, download resume, What's New, tab transitions, link speed, touch/nav in each style, two-phone mesh/onion/call, background swipe, iPhone and LoRa are untested on real hardware here. Same signing key — installs over 10.29.0, data kept.
-
----
-
-# AetherMesh 10.30.0 — family mesh: Android • iOS • Windows • Linux • macOS
+## What's new in 10.31.0 (second deep bug audit, loop-checked)
+- Real **Daylight** light theme; **Dark/Light Auto** now actually switches by time of day (Chat tools → Dark/Light Auto; manual choice in Settings → 1 · Appearance).
+- Style/colour/wallpaper/graphics pickers clearly mark the **current** choice; Close keeps it, tapping another applies in place (no restart, no crash).
+- Colour live-preview is visible; tab background follows the theme (light stays light).
+- Offline map: Share pin / search / Live location give clear feedback and ON/OFF state.
+- Emergency broadcast asks for confirmation first; File resume shows the real transfer status (no placeholder).
+- No silent dead taps: if the mesh service is still starting, the app says so and restarts it.
+- Kept: diagram-first serial organisation (Settings → App map), ultra premium polish, launch update box + daily background update notification, resumable update download, same signing key/data/protocol.
 
 See PROTOCOL-INTEROP.md for the version matrix and how every platform connects. Desktop: ready-to-run JAR (Java 8+, no compile) in desktop/. Apple: Swift source in apple/ (iOS 15+/macOS 12+, compiled by GitHub Actions macOS runners; real iPhone install needs Apple signing/TestFlight).
 
