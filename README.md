@@ -1,4 +1,4 @@
-# AetherMesh 10.43.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.44.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
 ## Licence
 
@@ -9,6 +9,31 @@ Shahriar Hasan. See [LICENSE](LICENSE). Third-party components (Tor, ZXing,
 fonts) remain under their own licences — see
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md). In the app: About, and
 Settings -> 7 · Privacy & relay -> Licences.
+
+## What's new in 10.44.0 (copy-cost layers round)
+- **How copying cost is raised (honest):** licence = legal shield;
+  technical layers make reading/repacking slower and riskier, never
+  impossible. New in 10.44.0:
+  - **Resource-name obfuscation:** layout/widget/wallpaper/style/anim/
+    drawable names are now opaque (`w1`, `t1`, `a1`, `s1`...) in the
+    shipped APK (verified in the resource table); launcher icon names
+    stay conventional as Android requires.
+  - **String splitting:** sensitive encoded strings (certificate,
+    invite prefix, update URL) are stored as fragments and joined +
+    decoded at runtime; no single plain or encoded blob to grep.
+  - **Mild control-flow dispatch** in the integrity path (deterministic,
+    value-preserving; no hand-rolled bytecode rewriting that could
+    break the sold app).
+  - **Distributed anti-tamper / integrity self-check:** the same check
+    runs from MainActivity, MeshService and the update receiver, so
+    removing one does not silence all. Warning only, never blocks owner.
+  - **Per-release watermark:** `AM-WM-10.44.0-d083b383` derived in code
+    and shipped as `assets/wm144.bin`; a leaked/repacked copy carries
+    its release mark, and a missing/changed mark raises the integrity
+    score. Shown in Settings -> 7 security summary.
+- Nothing removed: QR, Tor/onion, unlimited relay, PTT, video call,
+  screen share, licence page, all features present. Same developer
+  key, data/protocol unchanged, installs over previous.
 
 ## What's new in 10.43.0 (anti-copy hardening round)
 - **Tamper check fixed:** the signing-certificate check now recognises the
