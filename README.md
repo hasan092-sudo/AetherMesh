@@ -1,4 +1,24 @@
-# AetherMesh 10.41.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.42.0 — family mesh: Android • iOS • Windows • Linux • macOS
+
+## Licence
+
+**Proprietary software — © 2026 Shahriar Hasan. All rights reserved.**
+No copying, redistribution, resale, sublicensing, modification or reverse
+engineering of AetherMesh is permitted without prior written permission from
+Shahriar Hasan. See [LICENSE](LICENSE). Third-party components (Tor, ZXing,
+fonts) remain under their own licences — see
+[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md). In the app: About, and
+Settings -> 7 · Privacy & relay -> Licences.
+
+## What's new in 10.42.0 (licence round)
+- **Proprietary LICENSE added** to the repository root (all rights reserved,
+  Shahriar Hasan) with this README notice and an in-app About licence line.
+- **Third-party attribution:** THIRD-PARTY-LICENSES.md in the repo, full
+  licence texts bundled in the APK assets, and a Licences page in
+  Settings -> 7 (Tor BSD-3-Clause, ZXing Apache-2.0, DejaVu/Noto fonts).
+- Gemini-gap re-check: public SECURITY/TEST/FIELD docs, honest size cut,
+  crypto strengthening and field checklist from 10.41.0 all verified present;
+  desktop run scripts aligned to the current version. Nothing removed.
 
 ## What's new in 10.41.0 (audit round — honest gaps)
 - **Security strength:** encrypted backup PBKDF2 60,000 -> 600,000
