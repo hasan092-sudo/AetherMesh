@@ -1,31 +1,41 @@
-# AetherMesh 10.38.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.39.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.38.0 (premium redesign + features on home)
-- ✨ New features card on the home screen under your profile: screen share,
-  floating bubble, verification & block, call recordings, bio/photo,
-  transfers (MB/s) — one tap each. Screen share first in Chat tools.
-- Premium redesign on every screen: minimal glass surfaces, hairline
-  edges, one accent, generous whitespace (Air-pattern study, own design).
+## What's new in 10.39.0 (relay proof) + 10.38.0 (premium redesign)
+- **Relay once per phone, full strength, unlimited hops:** sender-bound
+  dedup stops 1,000 copies at one relay; dedup memory now lasts 366 days
+  (never resurrects after auto-delete); flood relay excludes the sender;
+  dead-drop re-offer respects its gap; relay TX is full strength at 20%+
+  battery so signal resets strong at every hop. Battery tiers: <20%
+  self-preserve (nearby-only, heavy paused, SOS passes), 20-50% balanced,
+  >50%/charging full.
+- **10.38.0:** premium minimal-glass redesign on every screen and the
+  ✨ New features card on the home screen (screen share, floating bubble,
+  verification & block, call recordings, bio/photo, transfers MB/s).
+Nothing removed: QR, Tor/onion, PTT, private/group, map, widget, wave.
 
 ## What's new in 10.37.0 (Air-inspired additions, nothing removed)
-- **Verification code:** same 6-digit code on both phones (Settings -> 7 ·
-  Privacy & relay, and contact options) — compare aloud.
-- **Offline screen share:** private chat -> + tools -> Send & tools ->
-  Screen share. Android consent, live frames over the sealed mesh path
-  (offline nearby / online / Tor), stop anytime.
-- **Floating chat bubble:** Settings -> 3 · Motion & effects, opt-in.
-  Draggable, tap opens the app, long-press hides.
-- **Call recording:** Record call in a connected call — consent dialog,
-  red REC + timer, the other side gets a recording notice. Play/delete in
-  Settings -> 7 · Call recordings.
-- **Block / unblock:** contact options + Settings -> 7. Blocked sender's
-  messages/calls/files/screen do not show.
-- **Profile bio + photo** on the Home profile card.
-- **File speed in MB/s** with % progress (chunked/resumable kept).
-- Everything existing stays: QR add/scan, Tor/onion connect, unlimited
-  mesh relay, PTT (Local + Voice), groups, offline map, widget, logo wave.
+Everything from before stays — QR add/scan, Tor/onion connect, mesh relay,
+PTT, groups, map, all of it. Added (own implementation, inspired by the
+Air app's good ideas):
+- **Verification code:** Settings -> 7 · Privacy & relay -> Verification
+  codes & blocked people. The same 6-digit code shows on both phones;
+  compare aloud before trusting a new contact.
+- **Offline screen share:** private friend chat -> + tools -> Send & tools
+  -> Screen share. Live JPEG frames over the sealed mesh path (offline
+  nearby, online/Tor far), Android consent prompt, stop anytime.
+- **Floating chat bubble:** Settings -> 3 · Motion & effects (opt-in,
+  overlay permission). Draggable over other apps, tap opens AetherMesh,
+  long-press hides.
+- **Call recording:** during a connected call tap Record call. Both sides
+  see a red REC warning (peer gets a recording notice) — record only with
+  consent. Recordings: Settings -> 7 · Call recordings (play/delete).
+- **Block / unblock:** contact options or Settings -> 7. Blocked people's
+  messages, calls and files do not show.
+- **Profile bio + photo:** Home profile card -> Bio / Photo.
+- **File speed in MB/s** with progress (already chunked/resumable).
+Typing indicator already existed and is kept.
 
-## What's new in 10.36.0 (permissions never nag)
+## 10.36.0 (permissions never nag)
 - **Permissions asked once, never on every entry:** core mesh permissions
   (Bluetooth, nearby Wi-Fi, notifications) are requested one time only.
   Microphone, camera and location are NOT asked at launch — only when you
