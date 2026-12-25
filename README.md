@@ -1,6 +1,22 @@
-# AetherMesh 10.34.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.35.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.34.0 (home card cleaned + animated widget)
+## What's new in 10.35.0 (home hero box removed entirely)
+- **No hero box on Home:** the whole home hero card is gone — no empty box,
+  no boxed logo, no caption. Profile is first, clean serial layout. The
+  wave now lives in the background only (full-screen layer behind the
+  opaque cards, never blocks touch; speaking still switches it to the
+  stronger voice pattern). Animated logo+wave widget and the outside
+  launcher logo are unchanged.
+- **PTT fixed (Local + Voice):** hold-to-talk is present and working in
+  Local, not only Voice. Mic permission now explains itself (grant ->
+  "hold PTT and talk", deny -> reason + where to allow), a not-yet-started
+  mesh or unset name says so instead of failing silently, the scroll view
+  can no longer cancel a hold, VOICE_COMMUNICATION falls back to MIC, a
+  full 60-second voice fits the size cap (was failing past ~39s), and a
+  blocked send (stealth / no name / no destination) says "not sent"
+  instead of pretending it sent.
+
+## 10.34.0 (home card cleaned + animated widget)
 - **No boxed logo on Home:** the black-square logo is removed from the home
   card entirely — wave/background only there. The outside launcher logo
   stays exactly the same.
