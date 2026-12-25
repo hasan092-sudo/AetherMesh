@@ -1,4 +1,4 @@
-# AetherMesh 10.42.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.43.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
 ## Licence
 
@@ -9,6 +9,25 @@ Shahriar Hasan. See [LICENSE](LICENSE). Third-party components (Tor, ZXing,
 fonts) remain under their own licences — see
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md). In the app: About, and
 Settings -> 7 · Privacy & relay -> Licences.
+
+## What's new in 10.43.0 (anti-copy hardening round)
+- **Tamper check fixed:** the signing-certificate check now recognises the
+  real release key (since 10.15.0); genuine copies no longer show a false
+  "unknown signing key" warning, repacked copies still warn. The expected
+  certificate hash is stored encoded, never as plain text in the app.
+- **No plain secrets in the binary:** sensitive strings (relay hosts,
+  update URL) stay encoded and the decode key is built from fragments —
+  verified by strings scan of the shipped dex: no plain key, no plain
+  certificate hash, no plain http/wss URLs, no own class names
+  (R8 obfuscation + repackaging; only manifest component names remain,
+  as Android requires).
+- **Honest runtime warnings:** debugger, Frida/Xposed/LSPosed/Magisk/
+  Zygisk hooking, root (su/Magisk paths), test-keys system and
+  debuggable (non-release) copies are detected and warned about in-app.
+  Warnings inform; they never fake-block the owner.
+- Honest limit: reverse engineering can be made harder, never
+  impossible on a device the attacker controls. The proprietary licence
+  is the legal protection; obfuscation + tamper warnings raise the cost.
 
 ## What's new in 10.42.0 (licence round)
 - **Proprietary LICENSE added** to the repository root (all rights reserved,
