@@ -1,13 +1,24 @@
-# AetherMesh 10.31.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.32.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.31.0 (second deep bug audit, loop-checked)
-- Real **Daylight** light theme; **Dark/Light Auto** now actually switches by time of day (Chat tools → Dark/Light Auto; manual choice in Settings → 1 · Appearance).
-- Style/colour/wallpaper/graphics pickers clearly mark the **current** choice; Close keeps it, tapping another applies in place (no restart, no crash).
-- Colour live-preview is visible; tab background follows the theme (light stays light).
-- Offline map: Share pin / search / Live location give clear feedback and ON/OFF state.
-- Emergency broadcast asks for confirmation first; File resume shows the real transfer status (no placeholder).
-- No silent dead taps: if the mesh service is still starting, the app says so and restarts it.
-- Kept: diagram-first serial organisation (Settings → App map), ultra premium polish, launch update box + daily background update notification, resumable update download, same signing key/data/protocol.
+## What's new in 10.32.0 (install fix — developer certificate)
+- **Install fix:** the APK is now explicitly signed with **v1 (JAR) + v2 + v3**
+  APK signature schemes using the same private developer key as every release
+  since 10.15.0, and the build **fails** unless `apksigner` (v1+v2+v3) and
+  `jarsigner` both verify the developer certificate inside the APK. This
+  addresses the iQOO/Vivo V-Appstore installer error "App not installed as
+  package appears to be invalid. The APK is missing the developer certificate."
+- **Update download safety:** before opening the installer, the in-app updater
+  now verifies the downloaded APK's developer certificate matches the installed
+  app; an incomplete/corrupt download is deleted and Retry starts fresh instead
+  of handing an invalid package to the installer.
+- If a previous download still fails: delete the old downloaded file, download
+  10.32.0 fresh (complete file), and install it. It installs over 10.15.0+
+  keeping data (same key/package/protocol). Only a pre-10.15.0 debug-signed
+  install would need uninstall first (different key — back up inside the app
+  first, as uninstall removes app data).
+- Kept: Daylight theme + Dark/Light Auto, diagram-first serial organisation
+  (Settings → App map), launch update box + daily background update
+  notification, resumable update download, 4 styles, offline map, 17 features.
 
 See PROTOCOL-INTEROP.md for the version matrix and how every platform connects. Desktop: ready-to-run JAR (Java 8+, no compile) in desktop/. Apple: Swift source in apple/ (iOS 15+/macOS 12+, compiled by GitHub Actions macOS runners; real iPhone install needs Apple signing/TestFlight).
 
