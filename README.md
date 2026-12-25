@@ -1,6 +1,16 @@
-# AetherMesh 10.35.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.36.0 — family mesh: Android • iOS • Windows • Linux • macOS
 
-## What's new in 10.35.0 (home hero box removed entirely)
+## What's new in 10.36.0 (permissions never nag)
+- **Permissions asked once, never on every entry:** core mesh permissions
+  (Bluetooth, nearby Wi-Fi, notifications) are requested one time only.
+  Microphone, camera and location are NOT asked at launch — only when you
+  use PTT/call, QR scan/video, or map/SOS/compass. If you deny, it stays
+  off silently on re-entry; using that feature again explains why and
+  offers a direct link to app settings. Status + settings link:
+  Settings -> 7 · Privacy & relay -> Permissions.
+- **PTT in Local + Voice, no hero box on Home** (from 10.35.0, kept):
+  hold-to-talk works in Local, honest send states, full 60s voice,
+  wave in the background only, animated logo+wave widget.
 - **No hero box on Home:** the whole home hero card is gone — no empty box,
   no boxed logo, no caption. Profile is first, clean serial layout. The
   wave now lives in the background only (full-screen layer behind the
