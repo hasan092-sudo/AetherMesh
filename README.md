@@ -1,4 +1,19 @@
-# AetherMesh 10.40.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.41.0 — family mesh: Android • iOS • Windows • Linux • macOS
+
+## What's new in 10.41.0 (audit round — honest gaps)
+- **Security strength:** encrypted backup PBKDF2 60,000 -> 600,000
+  iterations (AMBK3, old backups still restore); app-lock/decoy PIN
+  hashing raised the same way with auto-upgrade; relay WebSocket
+  handshake verifies the RFC6455 accept proof.
+- **Honest size cut:** APK 174.5 MB -> 157.2 MB by removing only
+  dead/duplicate assets (18 identical tone copies, desktop-only art,
+  unused textures/splash). No feature/wallpaper/map/quality removed.
+  Remaining size = 18 scene wallpapers + 4 maps + Tor for 3 CPU types.
+- **Public proof docs:** SECURITY/whitepaper, TEST-REPORT and
+  FIELD-TEST files are release assets; field-test checklist is in
+  Settings -> 6 and the honest security summary in Settings -> 7.
+  Established open projects are still ahead on public code, independent
+  audit and field testing — stated plainly, not hidden.
 
 ## What's new in 10.40.0 (video call verified)
 Labelled Call/Video buttons in every private chat; camera uses a supported preview size; video throttled ~5fps for mesh; call media only from your call peer while connected.
