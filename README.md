@@ -1,4 +1,22 @@
-# AetherMesh 10.36.0 — family mesh: Android • iOS • Windows • Linux • macOS
+# AetherMesh 10.37.0 — family mesh: Android • iOS • Windows • Linux • macOS
+
+## What's new in 10.37.0 (Air-inspired additions, nothing removed)
+- **Verification code:** same 6-digit code on both phones (Settings -> 7 ·
+  Privacy & relay, and contact options) — compare aloud.
+- **Offline screen share:** private chat -> + tools -> Send & tools ->
+  Screen share. Android consent, live frames over the sealed mesh path
+  (offline nearby / online / Tor), stop anytime.
+- **Floating chat bubble:** Settings -> 3 · Motion & effects, opt-in.
+  Draggable, tap opens the app, long-press hides.
+- **Call recording:** Record call in a connected call — consent dialog,
+  red REC + timer, the other side gets a recording notice. Play/delete in
+  Settings -> 7 · Call recordings.
+- **Block / unblock:** contact options + Settings -> 7. Blocked sender's
+  messages/calls/files/screen do not show.
+- **Profile bio + photo** on the Home profile card.
+- **File speed in MB/s** with % progress (chunked/resumable kept).
+- Everything existing stays: QR add/scan, Tor/onion connect, unlimited
+  mesh relay, PTT (Local + Voice), groups, offline map, widget, logo wave.
 
 ## What's new in 10.36.0 (permissions never nag)
 - **Permissions asked once, never on every entry:** core mesh permissions
