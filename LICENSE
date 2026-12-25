@@ -1,0 +1,26 @@
+AetherMesh — Proprietary Licence
+
+Copyright (c) 2026 Shahriar Hasan. All rights reserved.
+
+AetherMesh (the application, its design, name, logo, documentation and all
+associated materials) is proprietary software owned by Shahriar Hasan.
+
+No part of AetherMesh may be copied, redistributed, resold, sublicensed,
+modified, decompiled, disassembled or reverse engineered, in whole or in
+part, by any means, without the prior written permission of Shahriar Hasan.
+
+Downloading a release from this repository grants only the right to install
+and use that release as provided. It does not grant any ownership, source
+code, redistribution or commercial rights.
+
+Third-party components bundled with AetherMesh (including Tor, ZXing and
+fonts) remain the property of their respective owners and are licensed under
+their own terms; see THIRD-PARTY-LICENSES.md. This proprietary licence does
+not restrict rights granted by those third-party licences for those
+components themselves.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
